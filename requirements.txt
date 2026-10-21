@@ -4,3 +4,4 @@ pydantic[email]
 python-dotenv
 alpaca-py
 requests
+psycopg[binary]
