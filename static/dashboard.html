@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Trovex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo"><span class="logo-icon">◆</span><span>TROVEX</span></a>
+    <nav class="navigation"><a href="index.html">Home</a></nav>
+</header>
+
+<div class="dash-tabs">
+    <button class="dash-tab active" data-tab="training">Training</button>
+    <button class="dash-tab" data-tab="real">Real Money</button>
+</div>
+
+<main class="dash-content">
+
+    <section id="tab-training" class="dash-panel active">
+
+        <div class="market-tabs">
+            <button class="market-tab active" data-market="stocks">Stocks</button>
+            <button class="market-tab" data-market="crypto">Crypto</button>
+            <button class="market-tab" data-market="forex">Forex</button>
+        </div>
+
+        <div class="dash-stats">
+            <div class="dash-stat"><span class="dash-stat-label">Cash</span><span class="dash-stat-value" id="statCash">—</span></div>
+            <div class="dash-stat"><span class="dash-stat-label">Equity</span><span class="dash-stat-value" id="statEquity">—</span></div>
+            <div class="dash-stat"><span class="dash-stat-label">Buying power</span><span class="dash-stat-value" id="statBP">—</span></div>
+        </div>
+
+        <div class="dash-grid">
+
+            <div class="card card-chart">
+                <div class="card-chart-head">
+                    <div>
+                        <div class="chart-title">
+                            <span class="card-chart-symbol" id="chartSymbol">—</span>
+                            <span class="status-badge" id="statusBadge">…</span>
+                        </div>
+                        <div class="card-chart-price" id="chartPrice">—</div>
+                    </div>
+                    <div class="card-chart-change" id="chartChange">—</div>
+                </div>
+                <svg id="mainChart" class="main-chart"></svg>
+                <div class="chart-note" id="chartNote"></div>
+            </div>
+
+            <div class="card card-watchlist">
+                <div class="card-title">Watchlist</div>
+                <div id="watchlistRows"><div class="dash-empty">Loading...</div></div>
+            </div>
+
+            <div class="card card-trade">
+                <div class="card-title">Place a trade</div>
+                <div class="trade-symbol" id="tradeSymbol">—</div>
+
+                <div class="trade-side-toggle">
+                    <button type="button" class="trade-side-btn active" data-side="buy" id="tradeBuyBtn">Buy</button>
+                    <button type="button" class="trade-side-btn" data-side="sell" id="tradeSellBtn">Sell</button>
+                </div>
+
+                <label class="trade-label" for="tradeQty" id="tradeQtyLabel">Quantity (shares)</label>
+                <input type="number" id="tradeQty" class="trade-qty-input" value="1" min="1" step="1">
+
+                <div class="trade-summary">
+                    <span>Est. total</span>
+                    <span id="tradeEstTotal">—</span>
+                </div>
+
+                <button type="button" class="trade-submit-btn" id="tradeSubmitBtn">Place Buy Order</button>
+                <div id="tradeMessage" class="form-message"></div>
+
+                <p class="trade-tip">💡 A market order buys or sells immediately at the current price — the simplest way to start practicing.</p>
+            </div>
+
+            <div class="card card-wide">
+                <div class="card-title">Positions</div>
+                <table class="dash-table">
+                    <thead><tr><th>Symbol</th><th class="num">Qty</th><th class="num">Avg cost</th><th class="num">Last</th><th class="num">P/L</th></tr></thead>
+                    <tbody id="positionsBody"><tr><td colspan="5" class="dash-empty">Loading...</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="card card-wide">
+                <div class="card-title">Order history</div>
+                <table class="dash-table">
+                    <thead><tr><th>Symbol</th><th>Side</th><th class="num">Qty</th><th class="num">Fill price</th><th>Status</th></tr></thead>
+                    <tbody id="ordersBody"><tr><td colspan="5" class="dash-empty">Loading...</td></tr></tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="tab-real" class="dash-panel">
+        <div class="dash-locked">
+            <div class="dash-locked-icon">🔒</div>
+            <h2>Real-money trading isn't open yet</h2>
+            <p>
+                Trading with real deposited funds requires Trovex to be approved
+                for Alpaca's Broker API as a registered business — that's a
+                compliance step, not a coding one, and it takes time. Once
+                that's in place, real accounts will unlock here.
+            </p>
+            <p class="dash-locked-sub">In the meantime, practice with real market data and zero risk in the Training tab.</p>
+        </div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
